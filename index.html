@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aniversário da Camila — 17 anos</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        :root {
+            /* Paleta mais escura e saturada */
+            --purple-950: #2e1065;
+            --purple-900: #4c1d95;
+            --purple-800: #5B21B6;
+            --purple-700: #7C3AED;
+            --purple-600: #8B5CF6;
+            --purple-500: #A78BFA;
+            --purple-300: #D8B4FE;
+
+            /* Gradiente reforçado (início roxo médio) */
+            --gradient: linear-gradient(90deg, #7C3AED 0%, #8B5CF6 45%, #A78BFA 100%);
+        }
+
+        html,
+        body {
+            background: #fff;
+            font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans';
+            color: #3b0764;
+            /* roxo escuro para texto */
+            scroll-behavior: smooth;
+        }
+
+        /* Barrinha de progresso no topo */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0;
+            z-index: 1040;
+            background: var(--gradient);
+            box-shadow: 0 1px 8px rgba(92, 45, 196, .35);
+        }
+
+        /* Utilitários de cores */
+        .text-lilas {
+            color: var(--purple-700) !important;
+        }
+
+        .text-roxo {
+            color: var(--purple-900) !important;
+        }
+
+        .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        /* Botões (mais “cheios”) */
+        .btn-gradient {
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            box-shadow: 0 10px 28px rgba(92, 45, 196, .28);
+            transform: translateY(0);
+            transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+        }
+
+        .btn-gradient:hover {
+            filter: brightness(1.03);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 38px rgba(92, 45, 196, .33);
+            color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            padding-top: 7rem;
+            padding-bottom: 6rem;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-weight: 600;
+            letter-spacing: .08em;
+            background: rgba(167, 139, 250, .20);
+            color: var(--purple-900);
+            border: 1px solid rgba(124, 58, 237, .45);
+            border-radius: 9999px;
+            padding: .35rem .75rem;
+            backdrop-filter: blur(6px);
+        }
+
+        /* Blobs decorativos no Hero (um pouco mais escuros) */
+        .hero-blobs {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: .35;
+            animation: blobFloat 14s ease-in-out infinite;
+        }
+
+        .blob.b1 {
+            background: radial-gradient(40% 40% at 50% 50%, var(--purple-500), var(--purple-700));
+            top: -80px;
+            left: -120px;
+        }
+
+        .blob.b2 {
+            background: radial-gradient(40% 40% at 50% 50%, var(--purple-300), var(--purple-600));
+            bottom: -100px;
+            right: -120px;
+            animation-delay: -4s;
+        }
+
+        @keyframes blobFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate(20px, -16px) scale(1.06)
+            }
+        }
+
+        /* Cards translúcidos com borda lilás (mais contraste) */
+        .fancy-card {
+            background: rgba(255, 255, 255, .95);
+            border: 1px solid rgba(124, 58, 237, .30);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(92, 45, 196, .15);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .fancy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(92, 45, 196, .22);
+            border-color: rgba(124, 58, 237, .45);
+        }
+
+        /* Animações de revelar ao rolar */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all .8s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Entrada do título */
+        .intro-pop {
+            opacity: 0;
+            transform: translateY(10px) scale(.98);
+            animation: intro .9s .15s cubic-bezier(.22, 1, .36, 1) forwards;
+        }
+
+        @keyframes intro {
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        /* Sutileza flutuante */
+        .floaty {
+            animation: floaty 6s ease-in-out infinite;
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        /* Rodapé */
+        footer {
+            border-top: 1px dashed rgba(124, 58, 237, .35);
+        }
+
+        /* Decorativo: divisória com gradiente */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0), rgba(124, 58, 237, .6), rgba(124, 58, 237, 0));
+        }
+
+        /* Carousel ajustes */
+        .carousel-item img {
+            object-fit: cover;
+            height: 340px;
+            border-radius: 16px;
+        }
+
+        .carousel .fancy-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        /* Seções - título com underline animado */
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 9999px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: underline .9s .2s ease forwards;
+        }
+
+        @keyframes underline {
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        /* Acessibilidade focus */
+        :focus-visible {
+            outline: 3px solid var(--purple-500);
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        /* Confete (cores mais fortes) */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            pointer-events: none;
+        }
+
+        /* Pequenas telas */
+        @media (max-width: 576px) {
+            .display-3 {
+                font-size: 2.35rem;
+            }
+
+            .display-6 {
+                font-size: 1.75rem;
+            }
+
+            .carousel-item img {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Confete: 2s ao carregar -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Barrinha de progresso -->
+    <div id="scroll-progress"></div>
+
+    <!-- Tudo que aparece acima das flores/decorações removidas -->
+    <div class="content-layer">
+
+        <!-- HERO -->
+        <header class="hero position-relative">
+            <div class="hero-blobs">
+                <span class="blob b1"></span>
+                <span class="blob b2"></span>
+            </div>
+
+            <div class="container position-relative">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <span class="hero-badge mb-3 intro-pop">Você está convidado(a) </span>
+                        <h1 class="display-3 fw-bold gradient-text mb-3 intro-pop" style="animation-delay:.2s">
+                            Aniversário da <span class="text-lilas">Camila</span></h1>
+                        <p class="mb-2 text-roxo fw-semibold intro-pop" style="animation-delay:.35s">Comemoração de
+                            <span class="gradient-text">17 anos</span>
+                        </p>
+
+                        <div class="mt-4 d-flex gap-2 flex-wrap reveal">
+                            <a href="#rsvp" class="btn btn-lg btn-gradient px-4">Confirmar Presença</a>
+                            <a href="#presentes" class="btn btn-outline-secondary px-4 border-0"
+                                style="color:var(--purple-700)">Possíveis Presentes</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 text-center">
+                        <div class="fancy-card p-4 floaty">
+                            <!-- conteúdo existente: Quando & Onde -->
+                            <h2 class="h4 mb-3 text-roxo">Quando & Onde</h2>
+                            <div class="divider mb-3"></div>
+                            <p class="mb-1"><strong class="text-lilas">Data:</strong> 28/11/2025</p>
+                            <p class="mb-1"><strong class="text-lilas">Horário:</strong> 19:30</p>
+                            <p class="mb-0"><strong class="text-lilas">Local:</strong> CarPUB — R. Rafael Zacarias, 227
+                                - Democrata, Juiz de Fora - MG, 36035-290</p>
+                        </div>
+
+                        <!-- <-- cole o novo card daqui para baixo -->
+                        <div class="fancy-card p-3 mt-3">
+                            <h3 class="h6 mb-2 text-lilas">SOBRE!</h3>
+                            <p class="mb-0 text-roxo fw-semibold">Cada pessoa deve pagar sua consumação no local!!</p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </header>
+
+        <!-- ESPECIFICAÇÕES -->
+        <section id="especificacoes" class="py-5 bg-light-subtle">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="display-6 gradient-text section-title">Caso queira dar alguma lembrancinha</h2>
+                    <p class="text-roxo">Tamanhos e preferências para te ajudar a escolher 💜</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 reveal">
+                        <div class="fancy-card p-4 h-100">
+                            <h3 class="h5 text-lilas">Tamanhos</h3>
+                            <ul class="mb-0">
+                                <li><strong>Calçado:</strong> 35/36</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6 reveal">
+                        <div class="fancy-card p-4 h-100">
+                            <h3 class="h5 text-lilas">Preferências</h3>
+                            <ul class="mb-0">
+                                <li><strong>Joias (material):</strong> Prata</li>
+                                <li><strong>Perfumaria:</strong> Doce</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PIX -->
+        <section id="pix" class="py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="h3 gradient-text section-title">Não tem certeza do que dar? Pode mandar um Pix</h2>
+                    <p class="text-roxo">Use o QR Code abaixo ou copie a chave.</p>
+                </div>
+                <div class="row justify-content-center g-4 reveal">
+                    <div class="col-md-4 text-center">
+                        <div class="fancy-card p-3">
+                            <img src="imgs/qrcode.png" class="img-fluid rounded" alt="QR Code do Pix">
+                        </div>
+                    </div>
+                    <div class="col-12 text-center">
+                        <div class="d-inline-flex align-items-center gap-2 p-2 border rounded-3"
+                            style="border-color:rgba(124,58,237,.35)!important">
+                            <code class="text-roxo">camsramos522@gmail.com</code>
+                            <button id="copyPix" class="btn btn-gradient btn-sm">Copiar chave</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP / CONFIRMAÇÃO -->
+        <section id="rsvp" class="py-5">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="h3 gradient-text section-title">Confirme sua presença</h2>
+                    <p class="text-roxo">Sua confirmação será enviada por WhatsApp para Camila.</p>
+                </div>
+                <form class="row g-3 justify-content-center reveal" id="rsvp-form" novalidate>
+                    <div class="col-md-4">
+                        <label for="nome" class="form-label text-lilas">Nome</label>
+                        <input type="text" class="form-control" id="nome" placeholder="Seu nome completo" required>
+                        <div class="invalid-feedback">Informe seu nome.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="qtd" class="form-label text-lilas">Quantidade de Pessoas</label>
+                        <input type="number" min="1" class="form-control" id="qtd" value="1" required>
+                        <div class="invalid-feedback">Informe a quantidade.</div>
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label for="msg" class="form-label text-lilas">Mensagem (opcional)</label>
+                        <textarea id="msg" class="form-control" rows="3" placeholder="Mensagem opcional"></textarea>
+                    </div>
+                    <div class="col-12 text-center">
+                        <button class="btn btn-gradient btn-lg px-5" type="submit">Enviar via WhatsApp</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- MAPA / COMO CHEGAR -->
+        <section class="py-5 bg-light-subtle">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6 reveal">
+                        <h2 class="h3 gradient-text section-title">Como chegar</h2>
+                        <p class="mb-3">CarPUB — R. Rafael Zacarias, 227 - Democrata, Juiz de Fora - MG, 36035-290</p>
+                        <a class="btn btn-outline-secondary border-0" style="color:var(--purple-700)" target="_blank"
+                            rel="noopener"
+                            href="https://www.google.com/maps/search/?api=1&query=CarPUB%20%E2%80%94%20R.%20Rafael%20Zacarias%2C%20227%20-%20Democrata%2C%20Juiz%20de%20Fora%20-%20MG%2C%2036035-290">Abrir
+                            no Google Maps (CarPUB)</a>
+                    </div>
+                    <div class="col-lg-6 reveal">
+                        <div class="fancy-card p-3">
+                            <div class="ratio ratio-16x9 rounded"
+                                style="background: radial-gradient(60% 60% at 50% 40%, rgba(167,139,250,.25), rgba(124,58,237,.15) 60%, rgba(124,58,237,.05) 100%);">
+                                <iframe class="w-100 h-100 rounded" style="border:0;" loading="lazy" allowfullscreen
+                                    src="https://www.google.com/maps?q=CarPUB%20%E2%80%94%20R.%20Rafael%20Zacarias%2C%20227%20-%20Democrata%2C%20Juiz%20de%20Fora%20-%20MG%2C%2036035-290&output=embed"
+                                    title="Mapa do local"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-4 text-center">
+            <div class="container">
+                <p class="mb-0">Feito com 💜 — <span class="gradient-text">mal posso esperar para celebrar com
+                        você!</span></p>
+            </div>
+        </footer>
+
+    </div><!-- /.content-layer -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Barra de progresso de scroll (flores não se mexem)
+        const progress = document.getElementById('scroll-progress');
+        function onScroll() {
+            const max = document.body.scrollHeight - window.innerHeight;
+            const sc = Math.max(0, Math.min(1, window.scrollY / max));
+            progress.style.width = (sc * 100) + '%';
+        }
+        window.addEventListener('scroll', onScroll);
+        window.addEventListener('load', onScroll);
+
+        // IntersectionObserver para revelar elementos ao rolar
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // RSVP -> WhatsApp
+        const form = document.getElementById('rsvp-form');
+        form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            if (!form.checkValidity()) {
+                ev.stopPropagation();
+                form.classList.add('was-validated');
+                return;
+            }
+            const nome = document.getElementById('nome').value.trim();
+            const qtd = document.getElementById('qtd').value.trim();
+            const msg = document.getElementById('msg').value.trim();
+
+            const texto = `Olá Camila, Tudo bem? Gostaria de confirmar minha presença para o seu aniversário!\n\nNome: ${nome}\nQuantidade de Pessoas: ${qtd}\n\nMensagem: ${msg || '—'}`;
+            const phone = '5532991330776'; // +55 Brasil (32) 99114-5114
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+
+            form.reset();
+            form.classList.remove('was-validated');
+        });
+
+        // Copiar chave Pix
+        document.getElementById('copyPix')?.addEventListener('click', () => {
+            navigator.clipboard.writeText('chavedeexemplo@gmail.com').then(() => { alert('Chave Pix copiada!'); });
+        });
+
+        // Confete nos 2 primeiros segundos (tons um pouco mais escuros)
+        (function () {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, raf, start;
+            const duration = 2000; // 2s
+            const pieces = [];
+            const colors = ['#A78BFA', '#8B5CF6', '#7C3AED', '#5B21B6'];
+
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            // cria partículas
+            const count = Math.min(170, Math.floor(w / 7));
+            for (let i = 0; i < count; i++) {
+                pieces.push({
+                    x: Math.random() * w,
+                    y: -Math.random() * h / 2,
+                    s: 6 + Math.random() * 8,
+                    r: Math.random() * 360,
+                    v: 2 + Math.random() * 3,
+                    vr: -3 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: Math.random() < .5 ? 'rect' : 'tri'
+                });
+            }
+
+            function drawPiece(p) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.r * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                if (p.shape === 'rect') {
+                    ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.s / 2);
+                    ctx.lineTo(p.s / 2, p.s / 2);
+                    ctx.lineTo(-p.s / 2, p.s / 2);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function step(ts) {
+                if (!start) start = ts;
+                const elapsed = ts - start;
+                ctx.clearRect(0, 0, w, h);
+
+                pieces.forEach(p => {
+                    p.y += p.v;
+                    p.x += Math.sin((p.y + p.s) * 0.02) * 1.3;
+                    p.r += p.vr;
+                    if (p.y > h + 50) { p.y = -20; p.x = Math.random() * w; }
+                    drawPiece(p);
+                });
+
+                if (elapsed < duration) {
+                    raf = requestAnimationFrame(step);
+                } else {
+                    canvas.style.transition = 'opacity .5s ease';
+                    canvas.style.opacity = '0';
+                    setTimeout(() => { cancelAnimationFrame(raf); canvas.remove(); }, 550);
+                }
+            }
+            raf = requestAnimationFrame(step);
+        })();
+    </script>
+</body>
+
+</html>
